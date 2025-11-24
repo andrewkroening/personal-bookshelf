@@ -1,3 +1,7 @@
+streamlit-admin/.streamlit/secrets.toml
+streamlit-admin/data/books.csv
+.DS_Store
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
