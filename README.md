@@ -1,10 +1,10 @@
 # 📚 Personal Bookshelf - Reading List Manager
 
-A local reading list application with a Streamlit admin dashboard for personal reading tracking. All data is stored locally in CSV format for simplicity and privacy.
+A local reading list application with a FastAPI + React admin dashboard for personal reading tracking. All data is stored locally in SQLite for simplicity and privacy.
 
 ## 🎯 Features
 
-### Admin Dashboard (Streamlit)
+### Admin Dashboard (FastAPI + React)
 - **Current Book** landing page - Quick view and edit your current read
 - **Reading Queue** - Organize reading order by year with drag-and-drop
 - **Kanban Board** - Visual board to manage books by status
@@ -16,23 +16,23 @@ A local reading list application with a Streamlit admin dashboard for personal r
   - Books by year, status, rating
   - Pages read tracking
   - Yearly reading goals
-- **Local storage** - All data stored in CSV format on your machine
+- **Local storage** - All data stored in a local SQLite database (`books.db`)
 
 ## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────┐
-│     Local CSV File Storage              │
-│     (streamlit-admin/data/books.csv)    │
+│     Local SQLite Database               │
+│     (admin-api/data/books.db)     │
 └─────────────────┬───────────────────────┘
                   │
                   │
         ┌─────────▼──────────────┐
-        │  Streamlit Admin       │
-        │  (Password locked)     │
+        │  FastAPI + React       │
+        │  (Local only)          │
         │  - Full CRUD           │
         │  - Analytics           │
-        │  - CSV Import/Export   │
+        │  - CSV export          │
         └────────────────────────┘
 ```
 
@@ -46,75 +46,76 @@ A local reading list application with a Streamlit admin dashboard for personal r
    cd personal-bookshelf
    ```
 
-2. Set up the Streamlit admin:
+2. Set up the admin dashboard:
    ```bash
-   cd streamlit-admin
+   # Install backend dependencies
+   cd admin-api
    pip install -r requirements.txt
+   
+   # Install frontend dependencies
+   cd ../admin-frontend
+   npm install
    ```
 
-3. (Optional) Create a password by adding `.streamlit/secrets.toml`:
-   ```toml
-   password = "your-secure-password"
-   ```
-   If you skip this step, the default password is `admin123`.
-
-4. Run the application:
+3. Run the application:
    ```bash
-   streamlit run 📖_Main_Landing.py
+   # Use the launcher script (recommended)
+   ./launch-admin-dashboard.command
+   
+   # Or manually:
+   # Terminal 1: cd admin-api && python3 -m uvicorn main:app --reload
+   # Terminal 2: cd admin-frontend && npm run dev
    ```
-   Or use the launcher script in the root directory.
 
 ## 📁 Project Structure
 
 ```
 personal-bookshelf/
-├── streamlit-admin/           # Admin dashboard
-│   ├── 📖_Main_Landing.py    # Home page (Current Book)
-│   ├── utils.py              # CSV storage functions
-│   ├── data/                 # Local data storage
-│   │   └── books.csv         # Your books database (auto-created)
-│   ├── pages/                # Multi-page app structure
-│   │   ├── 01_📅_Reading_Queue.py
-│   │   ├── 02_📊_Analytics.py
-│   │   ├── 03_📚_Manage_Books.py
-│   │   ├── 04_📋_Kanban_Board.py
-│   │   └── 05_➕_Add_Book.py
-│   ├── requirements.txt      # Dependencies
-│   └── README.md             # Streamlit docs
+├── admin-api/                 # FastAPI backend
+│   ├── main.py               # API routes
+│   └── requirements.txt      # Python dependencies
+├── admin-frontend/            # React frontend
+│   ├── src/                  # React components
+│   ├── package.json          # Node dependencies
+│   └── vite.config.js        # Vite configuration
+├── admin-api/                # FastAPI backend + database
+│   ├── db_utils.py           # Database utilities
+│   └── data/                 # Local data storage
+│       ├── books.db         # Primary SQLite database (auto-created)
+│       └── books.csv        # Legacy/export data (optional)
 ├── launch-admin-dashboard.command  # macOS launcher
 └── README.md                 # This file
 ```
 
 ## 🗄️ Data Storage
 
-All book data is stored in `streamlit-admin/data/books.csv` with the following columns:
-- **id** - Unique book identifier
-- **title** - Book title
-- **author** - Author name
-- **coverUrl** - URL to cover image
-- **status** - Reading status (in progress, complete, to do, queue, backlog)
-- **rating** - Rating (0-6)
-- **pages** - Number of pages
-- **year** - Reading year
-- **dateStarted** - When you started reading
-- **dateFinished** - When you finished reading
-- **review** - Your review/notes
-- **affiliateLink** - Optional affiliate link
-- **isPublic** - Public visibility flag
-- **readingOrder** - Order within year
-- **createdAt** - Creation timestamp
-- **updatedAt** - Last update timestamp
+All book data now lives in a local SQLite database: `admin-api/data/books.db`
+
+### Columns
+- `id` – unique book identifier (auto-increment)
+- `title`, `author`, `cover_url`
+- `status` – `in progress`, `complete`, `to do`, `queue`, `backlog`
+- `rating` – 0-6 scale
+- `pages`, `year`
+- `date_started`, `date_finished`
+- `review`, `affiliate_link`
+- `is_public` – 1/0 flag
+- `reading_order` – position within a year
+- `created_at`, `updated_at` – ISO timestamps
+
+> Already have `books.csv` from the previous version? The app imports it automatically the first time the SQLite database is created, so no data is lost.
 
 ### Backup Your Data
 
-Simply copy the `streamlit-admin/data/books.csv` file to back up your entire reading list!
+Copy `admin-api/data/books.db` (and optionally export a CSV from the Manage Books page) to back up your entire reading list.
 
 ## 🔧 Tech Stack
 
-- **Framework**: Streamlit (Python)
-- **Charts**: Plotly
+- **Backend**: FastAPI (Python)
+- **Frontend**: React + Vite
+- **Charts**: Recharts (React)
 - **Data**: Pandas
-- **Storage**: Local CSV file
+- **Storage**: Local SQLite database
 - **Hosting**: Runs locally on your machine
 
 ## 📊 Analytics Features
@@ -138,11 +139,17 @@ Use the provided launcher:
 
 ### Manual Start
 ```bash
-cd streamlit-admin
-streamlit run 📖_Main_Landing.py
-```
+   cd admin-api
+   python3 -m uvicorn main:app --reload
+   ```
 
-The app will open in your default browser at `http://localhost:8501`
+   In another terminal:
+   ```bash
+   cd admin-frontend
+   npm run dev
+   ```
+
+The app will open in your default browser at `http://localhost:5173`
 
 ## 🔐 Security
 
@@ -164,7 +171,7 @@ The app will open in your default browser at `http://localhost:8501`
 
 ## 📚 Documentation
 
-- [Streamlit README](./streamlit-admin/README.md) - Admin dashboard details
+- [Quick Start Guide](./QUICK_START.md) - Get started quickly
 
 ## 🤝 Contributing
 

@@ -2,56 +2,59 @@
 
 ## Get Your Reading List Running in 3 Steps
 
-### Step 1: Install Dependencies
+### Step 1: Install Python Dependencies
 ```bash
-cd streamlit-admin
+cd admin-api
 pip install -r requirements.txt
 ```
 
-### Step 2: Run the App
+### Step 2: Install Frontend Dependencies
 ```bash
-streamlit run 📖_Main_Landing.py
+cd ../admin-frontend
+npm install
 ```
 
-Or double-click: `launch-admin-dashboard.command` (macOS)
+### Step 3: Run the App
+Double-click: `launch-admin-dashboard.command` (macOS)
 
-### Step 3: Login
-- Default password: `admin123`
-- Change it by creating `.streamlit/secrets.toml`:
-  ```toml
-  password = "your-password"
-  ```
+Or manually:
+```bash
+# Terminal 1: Start API
+cd admin-api
+python3 -m uvicorn main:app --reload
+
+# Terminal 2: Start Frontend
+cd admin-frontend
+npm run dev
+```
+
+The app will open at `http://localhost:5173`
 
 ## 🎯 Your Data
 
-All books are stored in:
+All books are stored in a local SQLite database:
 ```
-streamlit-admin/data/books.csv
+admin-api/data/books.db
 ```
 
-**Backup this file regularly!**
+Already have `books.csv` from the previous version? Leave it in `admin-api/data/` and the app will import it automatically the first time the database is created.
 
-## 📚 Import Existing Books
-
-1. Go to "📥 Import CSV" page in the app
-2. Upload your ClickUp export or CSV file
-3. Done!
+**Back up by copying `books.db` (and optionally exporting a CSV from the Manage Books page).**
 
 ## ✅ What's Different Now?
 
-- ✅ No Supabase required
+- ✅ FastAPI + React (no bun/Node.js runtime issues)
 - ✅ No database setup needed
 - ✅ All data stored locally
 - ✅ Works completely offline
 - ✅ Free forever
+- ✅ Modern, snappy UI
 
 ## 🆘 Need Help?
 
 - Full docs: `README.md`
-- Migration details: `MIGRATION_COMPLETE.md`
-- Streamlit docs: `streamlit-admin/README.md`
+- Admin API docs: `admin-api/README.md` (if created)
 
 ---
 
 **That's it! You're ready to track your reading.** 📖✨
-
