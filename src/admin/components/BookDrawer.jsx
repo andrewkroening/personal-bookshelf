@@ -153,11 +153,11 @@ export default function BookDrawer({ mode, books, onClose, onSaved }) {
                 <option value="complete">complete</option>
                 <option value="in progress">in progress</option>
                 <option value="to do">to do</option>
-                <option value="queue">queue</option>
-                <option value="backlog">backlog</option>
+                {!form.year && <option value="queue">queue</option>}
+                {!form.year && <option value="backlog">backlog</option>}
               </select>
             </label>
-            <label>Year<input type="number" value={form.year} onChange={(event) => setForm({ ...form, year: event.target.value })} /></label>
+            <label>Year<input type="number" max={new Date().getFullYear() + 2} value={form.year} onChange={(event) => setForm({ ...form, year: event.target.value, status: event.target.value ? (form.status === "complete" || form.status === "in progress" ? form.status : "to do") : (form.status === "backlog" ? "backlog" : "queue") })} /></label>
             <label>Pages<input type="number" value={form.pages} onChange={(event) => setForm({ ...form, pages: event.target.value })} /></label>
             <label>Date started<input type="date" value={form.dateStarted} onChange={(event) => setForm({ ...form, dateStarted: event.target.value })} /></label>
             {finishing && <label>Date finished<input type="date" value={form.dateFinished} onChange={(event) => setForm({ ...form, dateFinished: event.target.value })} /></label>}

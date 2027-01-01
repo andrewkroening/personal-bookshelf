@@ -4,7 +4,7 @@ import { sql } from "../lib/db.js";
 const catalogPath =
   process.argv[2] ||
   process.env.CATALOG_PATH ||
-  "/home/ubuntu/.cursor/projects/workspace/uploads/catalog_c934.json";
+  "/home/ubuntu/.cursor/projects/workspace/uploads/catalog_382e.json";
 
 function json(value, fallback) {
   return JSON.stringify(value ?? fallback);

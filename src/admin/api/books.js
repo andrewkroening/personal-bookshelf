@@ -24,6 +24,7 @@ export const getRolloverStatus = (fromYear) =>
   fetch(`/api/books/rollover?from_year=${fromYear}`).then(parse);
 export const rolloverYear = (fromYear, toYear) =>
   fetch(`/api/books/rollover?from_year=${fromYear}&to_year=${toYear}`, { method: "POST" }).then(parse);
+export const getPlan = () => fetch("/api/plan").then(parse);
 export const uploadPhoto = (bookId, file, page, caption) => {
   const form = new FormData();
   form.set("bookId", String(bookId));

@@ -9,6 +9,7 @@ The repository is public. Book records, reviews, notes, quotes, and photos live 
 - Public shelf: only books that are read or currently reading, with cover, title, author, status, rating, year, and a Bookshop.org buy link
 - Admin uses the same warm bookshop look, and upcoming books stay in admin
 - At the start of a new year, unfinished books from the previous year can be moved to the top of the new year's list with one click
+- Reading plan: a scheduled book is to do. Queue and backlog apply only when year is empty: backlog means not owned yet, queue means owned but unscheduled. Giving a book a year sets it to to do. Each horizon year is capped at 9,000 pages. Overflow moves to the next year. A book bumped past the horizon becomes unscheduled queue. The horizon is the current year plus two.
 - Reviews stay private unless a book has **Share review publicly** turned on
 - Admin: finish a book, start a book, move shelves, edit any field, plus Kanban, queue, analytics, and table views
 - Ratings use a 0-6 scale. `0` is a real score. An empty rating means unrated
