@@ -1,0 +1,149 @@
+.book-table-page {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.book-table-page h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.table-container {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.book-table thead {
+  background: var(--bg-surface-alt);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.book-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-input);
+  white-space: nowrap;
+}
+
+.book-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.book-table th.sortable:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.book-table th.sorted {
+  color: var(--accent);
+}
+
+.sort-arrow {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  opacity: 0.4;
+}
+
+.book-table th.sorted .sort-arrow {
+  opacity: 1;
+}
+
+.book-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  white-space: nowrap;
+}
+
+.book-table tbody tr:hover {
+  background: var(--bg-surface-alt);
+}
+
+.editable {
+  cursor: pointer;
+  position: relative;
+}
+
+.editable:hover {
+  background: var(--accent-bg) !important;
+}
+
+.cell-input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  min-width: 100px;
+}
+
+.cell-input:focus {
+  outline: none;
+  border-color: var(--accent-hover);
+}
+
+.status-badge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.status-in-progress {
+  background: var(--status-in-progress-bg);
+  color: var(--status-in-progress-text);
+}
+
+.status-to-do {
+  background: var(--status-to-do-bg);
+  color: var(--status-to-do-text);
+}
+
+.status-queue {
+  background: var(--status-queue-bg);
+  color: var(--status-queue-text);
+}
+
+.status-backlog {
+  background: var(--status-backlog-bg);
+  color: var(--status-backlog-text);
+}
+
+.status-complete {
+  background: var(--status-complete-bg);
+  color: var(--status-complete-text);
+}
+
+.est-time {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}

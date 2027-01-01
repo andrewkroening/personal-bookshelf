@@ -1,0 +1,26 @@
+:root {
+  --paper: #f6efe4;
+  --paper-deep: #efe4d2;
+  --ink: #2b2118;
+  --ink-soft: #6b5848;
+  --rule: #e0d0ba;
+  --card: #fffaf3;
+  --accent: #8c3a2f;
+  --accent-dark: #6f2c24;
+  --gold: #b8860b;
+  --shelf: #5c3b28;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(circle at top, #fff8ee 0%, var(--paper) 42%, #eadcc8 100%);
+  color: var(--ink);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); }
+.admin-locked { max-width: 36rem; margin: 12vh auto; padding: 24px; }
+button, input, select, textarea { font: inherit; }

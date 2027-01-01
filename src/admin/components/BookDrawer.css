@@ -1,0 +1,49 @@
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 20;
+}
+.book-drawer {
+  width: min(440px, 100%);
+  height: 100%;
+  overflow: auto;
+  background: var(--bg-surface);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.drawer-close { border: 0; background: transparent; font-size: 1.6rem; cursor: pointer; }
+.book-drawer label, .book-drawer form { display: flex; flex-direction: column; gap: 6px; }
+.book-drawer form { gap: 12px; margin-top: 12px; }
+.book-drawer input, .book-drawer select, .book-drawer textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+.drawer-matches { display: grid; gap: 8px; margin: 10px 0; }
+.drawer-matches button, .rating-row button {
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--bg-surface-alt);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+.drawer-matches button.selected, .rating-row button.selected { border-color: var(--accent); background: var(--accent-bg); }
+.drawer-matches button { display: flex; flex-direction: column; gap: 2px; }
+.drawer-matches span { color: var(--text-secondary); }
+.rating-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-drawer fieldset { border: 0; padding: 0; }
+.toggle { flex-direction: row !important; align-items: center; }
+.book-drawer button[type="submit"] {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px;
+  cursor: pointer;
+}
