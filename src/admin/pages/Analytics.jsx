@@ -64,7 +64,7 @@ export default function Analytics() {
       .reduce((sum, b) => sum + (b.pages || 0), 0)
   }))
 
-  const COLORS = ['#5b5bd6', '#8b8bf0', '#22c55e', '#f59e0b', '#ec6a9c', '#38bdf8']
+  const COLORS = ['#8c3a2f', '#b86a4a', '#5c3b28', '#b8860b', '#6b5848', '#c4a484']
 
   // Match pie slices to the status pill colors from the book table.
   // Reads the live CSS variables so it tracks the current (light/dark) theme.
@@ -78,7 +78,7 @@ export default function Analytics() {
 
   return (
     <div className="analytics">
-      <h1>Analytics</h1>
+      <h1>Stats</h1>
       
       <div className="year-filter">
         <label>Filter by year: </label>
@@ -141,7 +141,7 @@ export default function Analytics() {
               <XAxis dataKey="rating" />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="count" fill="#5b5bd6" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#8c3a2f" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -154,7 +154,7 @@ export default function Analytics() {
               <XAxis dataKey="year" />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="count" fill="#22c55e" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#5c3b28" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -167,7 +167,7 @@ export default function Analytics() {
               <XAxis dataKey="year" />
               <YAxis />
               <Tooltip formatter={(value) => [value.toLocaleString(), 'Pages']} />
-              <Bar dataKey="pages" fill="#5b5bd6" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="pages" fill="#8c3a2f" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

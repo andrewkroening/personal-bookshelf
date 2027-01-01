@@ -1,3 +1,2 @@
-"use client";
-import StartBook from "../../../src/admin/pages/StartBook.jsx";
-export default function Page() { return <StartBook />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin?start=1"); }

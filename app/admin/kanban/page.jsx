@@ -1,3 +1,2 @@
-"use client";
-import KanbanBoard from "../../../src/admin/pages/KanbanBoard.jsx";
-export default function Page() { return <KanbanBoard />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin/up-next"); }

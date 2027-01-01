@@ -8,6 +8,7 @@
   flex-shrink: 0;
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   padding: 22px 16px;
   display: flex;
   flex-direction: column;
@@ -21,7 +22,7 @@
   flex: 1;
   min-width: 0;
   padding: 32px 36px;
-  background: var(--bg-page);
+  background: transparent;
   overflow-x: auto;
 }
 

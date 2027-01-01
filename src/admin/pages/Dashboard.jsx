@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useBooks } from "../hooks/useBooks.js";
+import { getRolloverStatus, rolloverYear } from "../api/books.js";
 import { Link } from "../router.jsx";
 import "./Dashboard.css";
 
@@ -10,7 +12,31 @@ function ratingLabel(rating) {
 }
 
 export default function Dashboard() {
-  const { books, loading } = useBooks();
+  const { books, loading, refetch } = useBooks();
+  const currentYear = new Date().getFullYear();
+  const [rolloverPending, setRolloverPending] = useState(0);
+  const [rolloverMessage, setRolloverMessage] = useState("");
+
+  useEffect(() => {
+    getRolloverStatus(currentYear - 1)
+      .then((data) => setRolloverPending(data.pending || 0))
+      .catch(() => setRolloverPending(0));
+  }, [currentYear]);
+
+  const runRollover = async () => {
+    try {
+      const result = await rolloverYear(currentYear - 1, currentYear);
+      setRolloverPending(0);
+      setRolloverMessage(
+        result.moved
+          ? `Moved ${result.moved} unfinished ${currentYear - 1} books to the top of ${currentYear}.`
+          : `No unfinished ${currentYear - 1} books needed to move.`,
+      );
+      await refetch();
+    } catch (error) {
+      setRolloverMessage(error.message || "Could not roll the year over");
+    }
+  };
 
   const downloadBackup = async () => {
     const response = await fetch("/api/backup/export");
@@ -42,6 +68,19 @@ export default function Dashboard() {
     <div className="dashboard">
       <h1>Manage your shelves</h1>
       <p className="dashboard-lede">Upcoming reading, the book you are in now, and finished books with ratings and reviews.</p>
+
+      {rolloverPending > 0 ? (
+        <section className="dashboard-now">
+          <h2>New year rollover</h2>
+          <p>
+            {rolloverPending} unfinished {currentYear - 1} books can move to the top of {currentYear}, keeping their order.
+          </p>
+          <button type="button" className="dashboard-backup" onClick={runRollover}>
+            Move them to {currentYear}
+          </button>
+        </section>
+      ) : null}
+      {rolloverMessage ? <p className="dashboard-lede">{rolloverMessage}</p> : null}
 
       <section className="dashboard-now">
         <h2>Currently Reading</h2>

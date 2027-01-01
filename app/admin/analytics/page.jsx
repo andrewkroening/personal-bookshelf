@@ -1,3 +1,2 @@
-"use client";
-import Analytics from "../../../src/admin/pages/Analytics.jsx";
-export default function Page() { return <Analytics />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin/stats"); }

@@ -2,6 +2,29 @@
   max-width: 1400px;
 }
 
+.library-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.library-edit label { display: flex; flex-direction: column; gap: 6px; }
+.library-edit input, .library-edit select, .library-edit textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+.library-edit textarea { min-height: 96px; }
+.library-share { flex-direction: row !important; align-items: center; }
+.library-review, .library-share, .library-edit-actions { grid-column: 1 / -1; }
+.library-edit-actions, .library-row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.books-table-container { overflow-x: auto; }
+
 .manage-header {
   display: flex;
   justify-content: space-between;

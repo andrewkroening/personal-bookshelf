@@ -1,3 +1,2 @@
-"use client";
-import AddBook from "../../../src/admin/pages/AddBook.jsx";
-export default function Page() { return <AddBook />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin?add=1"); }

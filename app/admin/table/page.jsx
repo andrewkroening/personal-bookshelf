@@ -1,3 +1,2 @@
-"use client";
-import BookTable from "../../../src/admin/pages/BookTable.jsx";
-export default function Page() { return <BookTable />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin/library"); }

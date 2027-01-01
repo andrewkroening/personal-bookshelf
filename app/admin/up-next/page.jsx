@@ -1,3 +1,3 @@
 "use client";
-import UpNext from "../../../src/admin/pages/UpNext.jsx";
-export default function Page() { return <UpNext />; }
+import UpNextBoard from "../../../src/admin/pages/UpNextBoard.jsx";
+export default function Page() { return <UpNextBoard />; }

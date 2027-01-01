@@ -7,25 +7,25 @@
 /* ─── Light mode (default) ─────────────────────────────── */
 :root {
   /* Backgrounds */
-  --bg-page: #f7f7f9;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #f5f6f8;
-  --bg-hover: #eef0f3;
+  --bg-page: #f6efe4;
+  --bg-surface: #fffaf3;
+  --bg-surface-alt: #efe4d2;
+  --bg-hover: #eadcc8;
 
   /* Borders */
-  --border: #e6e7eb;
-  --border-light: #eef0f3;
-  --border-input: #d8dae0;
+  --border: #e0d0ba;
+  --border-light: #eadcc8;
+  --border-input: #d8c4aa;
 
   /* Text */
-  --text-primary: #1c1d22;
-  --text-secondary: #61636b;
-  --text-muted: #9a9ca5;
+  --text-primary: #2b2118;
+  --text-secondary: #6b5848;
+  --text-muted: #8a7462;
 
   /* Accent */
-  --accent: #5b5bd6;
-  --accent-hover: #4a4ac4;
-  --accent-bg: #ededfb;
+  --accent: #8c3a2f;
+  --accent-hover: #6f2c24;
+  --accent-bg: #f3e2d4;
 
   /* Positive / success (e.g. mark complete) */
   --success: #16a34a;
@@ -37,9 +37,9 @@
   --radius-lg: 14px;
 
   /* Shadows — layered hairline ring + soft shadow for a crisp, modern card */
-  --shadow-sm: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 1px 2px rgba(20, 20, 40, 0.04);
-  --shadow-md: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 4px 12px rgba(20, 20, 40, 0.08);
-  --shadow-lg: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 12px 32px rgba(20, 20, 40, 0.16);
+  --shadow-sm: 0 10px 24px rgba(92, 59, 40, 0.08);
+  --shadow-md: 0 12px 28px rgba(92, 59, 40, 0.12);
+  --shadow-lg: 0 16px 36px rgba(92, 59, 40, 0.16);
 
   /* Status badges */
   --status-in-progress-bg: #fef3c7;
@@ -57,25 +57,25 @@
 /* ─── Dark mode ─────────────────────────────────────────── */
 [data-theme="dark"] {
   /* Backgrounds */
-  --bg-page: #0e0e11;
-  --bg-surface: #18181c;
-  --bg-surface-alt: #202024;
-  --bg-hover: #26262b;
+  --bg-page: #2a211b;
+  --bg-surface: #3a2c24;
+  --bg-surface-alt: #46362c;
+  --bg-hover: #534033;
 
   /* Borders */
-  --border: #2a2a30;
-  --border-light: #232328;
-  --border-input: #3a3a42;
+  --border: #5c4638;
+  --border-light: #4a382d;
+  --border-input: #6d5444;
 
   /* Text */
-  --text-primary: #e8e8ec;
-  --text-secondary: #a0a0aa;
-  --text-muted: #6a6a74;
+  --text-primary: #f6efe4;
+  --text-secondary: #d8c4aa;
+  --text-muted: #b89a82;
 
   /* Accent */
-  --accent: #8b8bf0;
-  --accent-hover: #a5a5f5;
-  --accent-bg: #26264d;
+  --accent: #e0a090;
+  --accent-hover: #f0b8a8;
+  --accent-bg: #4a322c;
 
   /* Positive / success */
   --success: #22c55e;
@@ -100,15 +100,18 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--bg-page);
+  background:
+    radial-gradient(circle at top, #fff8ee 0%, var(--bg-page) 42%, #eadcc8 100%);
   color: var(--text-primary);
   line-height: 1.5;
   font-feature-settings: 'kern', 'liga';
+}
+
+[data-theme="dark"] body {
+  background: var(--bg-page);
 }
 
 #root {
@@ -151,6 +154,15 @@ textarea:focus-visible {
 button {
   font-family: inherit;
 }
+
+.btn-primary, .btn-secondary {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: white; border: 0; }
+.btn-secondary { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-input); }
 
 ::placeholder {
   color: var(--text-muted);

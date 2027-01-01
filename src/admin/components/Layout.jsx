@@ -19,24 +19,6 @@ export default function Layout({ children }) {
 
   const isActive = (path) => location.pathname === path
 
-  const downloadBackup = async () => {
-    try {
-      const response = await fetch('/api/backup/export')
-      if (!response.ok) throw new Error('Backup failed')
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = `bookshelf-backup-${new Date().toISOString().slice(0, 10)}.json`
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-      window.URL.revokeObjectURL(url)
-    } catch (error) {
-      alert('Could not download backup')
-    }
-  }
-
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -45,22 +27,11 @@ export default function Layout({ children }) {
           <span className="sidebar-wordmark">Bookshelf</span>
         </div>
         <nav className="sidebar-nav">
-          <Link to="/" className={isActive('/') ? 'active' : ''}>Dashboard</Link>
-          <Link to="/reading" className={isActive('/reading') ? 'active' : ''}>Currently Reading</Link>
+          <Link to="/" className={isActive('/') ? 'active' : ''}>Home</Link>
           <Link to="/up-next" className={isActive('/up-next') ? 'active' : ''}>Up Next</Link>
-          <Link to="/finished" className={isActive('/finished') ? 'active' : ''}>Finished</Link>
-          <Link to="/finish" className={isActive('/finish') ? 'active' : ''}>Log a finished book</Link>
-          <Link to="/add" className={isActive('/add') ? 'active' : ''}>Add book</Link>
-          <Link to="/analytics" className={isActive('/analytics') ? 'active' : ''}>Analytics</Link>
-          <Link to="/start" className={isActive('/start') ? 'active' : ''}>Start a book</Link>
-          <Link to="/queue" className={isActive('/queue') ? 'active' : ''}>Reading Queue</Link>
-          <Link to="/kanban" className={isActive('/kanban') ? 'active' : ''}>Kanban Board</Link>
-          <Link to="/manage" className={isActive('/manage') ? 'active' : ''}>Manage Books</Link>
-          <Link to="/table" className={isActive('/table') ? 'active' : ''}>Book Table</Link>
+          <Link to="/library" className={isActive('/library') ? 'active' : ''}>Library</Link>
+          <Link to="/stats" className={isActive('/stats') ? 'active' : ''}>Stats</Link>
           <a href="/" className="public-shelf-link">Public shelf</a>
-          <button type="button" className="backup-button" onClick={downloadBackup}>
-            Download backup
-          </button>
         </nav>
         <button
           className={`theme-toggle${darkMode ? ' dark' : ''}`}

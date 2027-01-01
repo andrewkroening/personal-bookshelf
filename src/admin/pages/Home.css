@@ -2,8 +2,33 @@
   max-width: 1200px;
 }
 
+.home-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.home-actions div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .home h1 {
   margin-bottom: 24px;
+}
+
+@media (max-width: 800px) {
+  .current-book {
+    flex-direction: column;
+    padding: 16px;
+  }
+  .book-cover, .book-cover-placeholder {
+    width: 140px;
+  }
 }
 
 .current-book {
@@ -251,12 +276,12 @@
 }
 
 .mark-complete-btn {
-  background: var(--success);
+  background: var(--accent);
   color: white;
 }
 
 .mark-complete-btn:hover {
-  background: var(--success-hover);
+  background: var(--accent-hover);
 }
 
 .edit-details-btn:active,

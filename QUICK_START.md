@@ -10,9 +10,10 @@ This bookshelf is a hosted web app. You do not need a local launcher.
 
 ## Everyday admin
 
-- **Finished a book:** `/admin/finish` — find a title already on your lists, or add a new one, then set status, date finished, rating, review, quotes, and photos.
-- **Start a book:** `/admin/start` — set the start date and page count, then mark it in progress.
-- **Other views:** Kanban, reading queue, analytics, manage books, and the book table stay in the admin sidebar.
+- **Home:** currently reading, plus drawers to log a finished book, add a book, or start a book.
+- **Up Next:** one board for to do, queue, and backlog, in reading order, with drag to reorder.
+- **Library:** one searchable table of every book, with inline edit.
+- **Stats:** analytics and backup download.
 
 Ratings run from 0 to 6. A rating of 0 means the book was disliked. Leave the rating empty if it is unrated.
 

@@ -19,7 +19,7 @@ function ratingLabel(rating) {
 export default function PublicShelf({ initialBooks }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
-  const books = initialBooks || [];
+  const books = (initialBooks || []).filter((book) => book.status === "complete" || book.status === "in progress");
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -42,8 +42,7 @@ export default function PublicShelf({ initialBooks }) {
         <p className="eyebrow">Personal reading shelf</p>
         <h1>Andrew's Bookshelf</h1>
         <p className="lede">
-          A warm, public look at what has been read, what is open on the nightstand,
-          and what is waiting on the shelf.
+          A warm, public look at what has been read and what is open on the nightstand.
         </p>
         {readingNow ? (
           <p className="now-reading">
@@ -61,12 +60,9 @@ export default function PublicShelf({ initialBooks }) {
           aria-label="Search books"
         />
         <select value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filter by status">
-          <option value="all">All shelves</option>
+          <option value="all">Read and reading now</option>
           <option value="in progress">Reading now</option>
           <option value="complete">Read</option>
-          <option value="to do">Up next</option>
-          <option value="queue">Queued</option>
-          <option value="backlog">On the shelf</option>
         </select>
       </div>
 

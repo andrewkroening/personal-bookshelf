@@ -6,7 +6,9 @@ The repository is public. Book records, reviews, notes, quotes, and photos live 
 
 ## What you get
 
-- Public shelf: cover, title, author, status, rating, year, and a Bookshop.org buy link
+- Public shelf: only books that are read or currently reading, with cover, title, author, status, rating, year, and a Bookshop.org buy link
+- Admin uses the same warm bookshop look, and upcoming books stay in admin
+- At the start of a new year, unfinished books from the previous year can be moved to the top of the new year's list with one click
 - Reviews stay private unless a book has **Share review publicly** turned on
 - Admin: finish a book, start a book, move shelves, edit any field, plus Kanban, queue, analytics, and table views
 - Ratings use a 0-6 scale. `0` is a real score. An empty rating means unrated
@@ -18,7 +20,7 @@ No local launcher is required.
 
 1. Open the published app URL.
 2. The public shelf is at `/`.
-3. Click **Manage** in the shelf header, or open `/admin`, and sign in with Grok Bot. Only the signed-in owner can read private fields or change books. The admin dashboard links to Up Next, Currently Reading, Finished, logging a finished book, adding a book, analytics, and backup download.
+3. Click **Manage** in the shelf header, or open `/admin`, and sign in with Grok Bot. Only the signed-in owner can read private fields or change books. Admin has four views: Home, Up Next, Library, and Stats. Adding or logging a book opens a drawer.
 
 The app uses Grok Build hosting and a private Postgres database. Schema lives in `migrations/`. Book data is seeded with a one-off script that reads a catalog file from outside the repository:
 

@@ -1,3 +1,2 @@
-"use client";
-import Finished from "../../../src/admin/pages/Finished.jsx";
-export default function Page() { return <Finished />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin/library?status=complete"); }

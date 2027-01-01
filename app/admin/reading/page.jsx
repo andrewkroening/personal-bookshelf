@@ -1,3 +1,2 @@
-"use client";
-import Home from "../../../src/admin/pages/Home.jsx";
-export default function Page() { return <Home />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin"); }

@@ -1,3 +1,2 @@
-"use client";
-import ManageBooks from "../../../src/admin/pages/ManageBooks.jsx";
-export default function Page() { return <ManageBooks />; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/admin/library"); }
