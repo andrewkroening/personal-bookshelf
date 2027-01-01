@@ -1,6 +1,21 @@
-admin-api/data/books.csv
-admin-api/data/books.db
+# Private reading data must never be committed
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+*.csv
+catalog.json
+**/catalog.json
+admin-api/data/
+.pglite/
+.env
+.env.*
+!.env.example
+
 .DS_Store
+node_modules/
+.next/
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -20,6 +35,9 @@ eggs/
 .eggs/
 lib/
 lib64/
+# Keep the hosted app's server modules
+!/lib/
+!/lib/**
 parts/
 sdist/
 var/

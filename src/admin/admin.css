@@ -1,0 +1,182 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Light mode (default) ─────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-page: #f7f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f5f6f8;
+  --bg-hover: #eef0f3;
+
+  /* Borders */
+  --border: #e6e7eb;
+  --border-light: #eef0f3;
+  --border-input: #d8dae0;
+
+  /* Text */
+  --text-primary: #1c1d22;
+  --text-secondary: #61636b;
+  --text-muted: #9a9ca5;
+
+  /* Accent */
+  --accent: #5b5bd6;
+  --accent-hover: #4a4ac4;
+  --accent-bg: #ededfb;
+
+  /* Positive / success (e.g. mark complete) */
+  --success: #16a34a;
+  --success-hover: #15803d;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Shadows — layered hairline ring + soft shadow for a crisp, modern card */
+  --shadow-sm: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 1px 2px rgba(20, 20, 40, 0.04);
+  --shadow-md: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 4px 12px rgba(20, 20, 40, 0.08);
+  --shadow-lg: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 12px 32px rgba(20, 20, 40, 0.16);
+
+  /* Status badges */
+  --status-in-progress-bg: #fef3c7;
+  --status-in-progress-text: #b45309;
+  --status-to-do-bg: #fce4e4;
+  --status-to-do-text: #d14343;
+  --status-queue-bg: #eceef1;
+  --status-queue-text: #5b6470;
+  --status-backlog-bg: #ece2db;
+  --status-backlog-text: #8a6d5c;
+  --status-complete-bg: #dcf5e3;
+  --status-complete-text: #15803d;
+}
+
+/* ─── Dark mode ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-page: #0e0e11;
+  --bg-surface: #18181c;
+  --bg-surface-alt: #202024;
+  --bg-hover: #26262b;
+
+  /* Borders */
+  --border: #2a2a30;
+  --border-light: #232328;
+  --border-input: #3a3a42;
+
+  /* Text */
+  --text-primary: #e8e8ec;
+  --text-secondary: #a0a0aa;
+  --text-muted: #6a6a74;
+
+  /* Accent */
+  --accent: #8b8bf0;
+  --accent-hover: #a5a5f5;
+  --accent-bg: #26264d;
+
+  /* Positive / success */
+  --success: #22c55e;
+  --success-hover: #16a34a;
+
+  /* Shadows */
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  /* Status badges */
+  --status-in-progress-bg: #3a2e05;
+  --status-in-progress-text: #fbbf24;
+  --status-to-do-bg: #3a1414;
+  --status-to-do-text: #f87171;
+  --status-queue-bg: #26282e;
+  --status-queue-text: #9ca3af;
+  --status-backlog-bg: #2e241d;
+  --status-backlog-text: #c4a892;
+  --status-complete-bg: #0e2e1a;
+  --status-complete-text: #4ade80;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-feature-settings: 'kern', 'liga';
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Typography ────────────────────────────────────────── */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+h2 {
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  letter-spacing: -0.01em;
+}
+
+/* ─── Global form element theming ──────────────────────── */
+input,
+select,
+textarea {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+button {
+  font-family: inherit;
+}
+
+::placeholder {
+  color: var(--text-muted);
+}
+
+/* ─── Refined scrollbars ───────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-input) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-input);
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
