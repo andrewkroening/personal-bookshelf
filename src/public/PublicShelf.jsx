@@ -34,6 +34,10 @@ export default function PublicShelf({ initialBooks }) {
 
   return (
     <div className="shelf-page">
+      <div className="shelf-topbar">
+        <span>Andrew's Bookshelf</span>
+        <a className="manage-link" href="/admin">Manage</a>
+      </div>
       <header className="shelf-hero">
         <p className="eyebrow">Personal reading shelf</p>
         <h1>Andrew's Bookshelf</h1>

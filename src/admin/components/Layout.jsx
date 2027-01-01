@@ -45,15 +45,18 @@ export default function Layout({ children }) {
           <span className="sidebar-wordmark">Bookshelf</span>
         </div>
         <nav className="sidebar-nav">
-          <Link to="/" className={isActive('/') ? 'active' : ''}>Home</Link>
-          <Link to="/finish" className={isActive('/finish') ? 'active' : ''}>Finished a book</Link>
+          <Link to="/" className={isActive('/') ? 'active' : ''}>Dashboard</Link>
+          <Link to="/reading" className={isActive('/reading') ? 'active' : ''}>Currently Reading</Link>
+          <Link to="/up-next" className={isActive('/up-next') ? 'active' : ''}>Up Next</Link>
+          <Link to="/finished" className={isActive('/finished') ? 'active' : ''}>Finished</Link>
+          <Link to="/finish" className={isActive('/finish') ? 'active' : ''}>Log a finished book</Link>
+          <Link to="/add" className={isActive('/add') ? 'active' : ''}>Add book</Link>
+          <Link to="/analytics" className={isActive('/analytics') ? 'active' : ''}>Analytics</Link>
           <Link to="/start" className={isActive('/start') ? 'active' : ''}>Start a book</Link>
           <Link to="/queue" className={isActive('/queue') ? 'active' : ''}>Reading Queue</Link>
-          <Link to="/analytics" className={isActive('/analytics') ? 'active' : ''}>Analytics</Link>
-          <Link to="/manage" className={isActive('/manage') ? 'active' : ''}>Manage Books</Link>
           <Link to="/kanban" className={isActive('/kanban') ? 'active' : ''}>Kanban Board</Link>
+          <Link to="/manage" className={isActive('/manage') ? 'active' : ''}>Manage Books</Link>
           <Link to="/table" className={isActive('/table') ? 'active' : ''}>Book Table</Link>
-          <Link to="/add" className={isActive('/add') ? 'active' : ''}>Add Book</Link>
           <a href="/" className="public-shelf-link">Public shelf</a>
           <button type="button" className="backup-button" onClick={downloadBackup}>
             Download backup

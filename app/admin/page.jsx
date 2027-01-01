@@ -1,3 +1,3 @@
 "use client";
-import Home from "../../src/admin/pages/Home.jsx";
-export default function Page() { return <Home />; }
+import Dashboard from "../../src/admin/pages/Dashboard.jsx";
+export default function Page() { return <Dashboard />; }

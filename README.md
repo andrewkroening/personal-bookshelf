@@ -18,7 +18,7 @@ No local launcher is required.
 
 1. Open the published app URL.
 2. The public shelf is at `/`.
-3. Open `/admin` and sign in with Grok Bot. Only the signed-in owner can read private fields or change books.
+3. Click **Manage** in the shelf header, or open `/admin`, and sign in with Grok Bot. Only the signed-in owner can read private fields or change books. The admin dashboard links to Up Next, Currently Reading, Finished, logging a finished book, adding a book, analytics, and backup download.
 
 The app uses Grok Build hosting and a private Postgres database. Schema lives in `migrations/`. Book data is seeded with a one-off script that reads a catalog file from outside the repository:
 

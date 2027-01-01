@@ -6,7 +6,7 @@ This bookshelf is a hosted web app. You do not need a local launcher.
 
 1. Go to the published app URL.
 2. Browse the public shelf at `/`.
-3. Open `/admin` and sign in with Grok Bot to manage books.
+3. Click **Manage** in the shelf header, or open `/admin`, and sign in with Grok Bot to manage books.
 
 ## Everyday admin
 
