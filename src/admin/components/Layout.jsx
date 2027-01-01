@@ -19,6 +19,24 @@ export default function Layout({ children }) {
 
   const isActive = (path) => location.pathname === path
 
+  const downloadBackup = async () => {
+    try {
+      const response = await fetch('/api/backup/export')
+      if (!response.ok) throw new Error('Backup failed')
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `bookshelf-backup-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+    } catch (error) {
+      alert('Could not download backup')
+    }
+  }
+
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -37,6 +55,9 @@ export default function Layout({ children }) {
           <Link to="/table" className={isActive('/table') ? 'active' : ''}>Book Table</Link>
           <Link to="/add" className={isActive('/add') ? 'active' : ''}>Add Book</Link>
           <a href="/" className="public-shelf-link">Public shelf</a>
+          <button type="button" className="backup-button" onClick={downloadBackup}>
+            Download backup
+          </button>
         </nav>
         <button
           className={`theme-toggle${darkMode ? ' dark' : ''}`}

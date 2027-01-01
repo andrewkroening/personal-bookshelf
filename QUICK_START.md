@@ -25,3 +25,9 @@ To load a catalog during development, keep the file outside git and run:
 ```bash
 CATALOG_PATH=/path/outside/the/repo/catalog.json npm run seed
 ```
+
+Download a full backup from **Download backup** in `/admin`. Restore it later with:
+
+```bash
+npm run seed -- /path/outside/the/repo/bookshelf-backup.json
+```

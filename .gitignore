@@ -6,6 +6,8 @@
 *.csv
 catalog.json
 **/catalog.json
+bookshelf-backup*.json
+*-backup.json
 admin-api/data/
 .pglite/
 .env

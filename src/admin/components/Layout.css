@@ -73,6 +73,19 @@
   text-decoration: none;
 }
 
+.backup-button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
 .sidebar-nav a.active {
   background: var(--accent-bg);
   color: var(--accent);

@@ -158,6 +158,27 @@ export default function ManageBooks() {
           <button onClick={handleExport} className="btn-secondary">
             📥 Export CSV
           </button>
+          <button
+            onClick={async () => {
+              const response = await fetch('/api/backup/export')
+              if (!response.ok) {
+                alert('Could not download backup')
+                return
+              }
+              const blob = await response.blob()
+              const url = window.URL.createObjectURL(blob)
+              const link = document.createElement('a')
+              link.href = url
+              link.download = `bookshelf-backup-${new Date().toISOString().slice(0, 10)}.json`
+              document.body.appendChild(link)
+              link.click()
+              document.body.removeChild(link)
+              window.URL.revokeObjectURL(url)
+            }}
+            className="btn-secondary"
+          >
+            Download backup
+          </button>
         </div>
       </div>
 
